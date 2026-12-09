@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NJ EV Explorer | GIS Research</title>
+<style>
+:root {
+  --navy:#10243b;
+  --blue:#1769aa;
+  --cyan:#38bdf8;
+  --ink:#17283b;
+  --muted:#64748b;
+  --paper:#f4f7fb;
+  --white:#ffffff;
+  --line:#e2e8f0;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0;
+  font-family:Inter,Arial,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.65;
+}
+header {
+  background:var(--navy);
+  color:white;
+  padding:16px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+.brand { font-weight:800; letter-spacing:1px; }
+nav { display:flex; gap:22px; flex-wrap:wrap; }
+nav a {
+  color:#dbeafe;
+  text-decoration:none;
+  font-size:14px;
+}
+nav a:hover { color:var(--cyan); }
+.hero {
+  background:linear-gradient(120deg,#10243b,#145b87);
+  color:white;
+  padding:90px 8%;
+}
+.hero small { color:#7dd3fc; font-weight:700; letter-spacing:2px; }
+.hero h1 {
+  max-width:850px;
+  font-size:clamp(36px,5vw,62px);
+  line-height:1.12;
+  margin:18px 0;
+}
+.hero p { max-width:720px; color:#dbeafe; font-size:18px; }
+.btn {
+  display:inline-block;
+  background:#38bdf8;
+  color:#082f49;
+  padding:12px 20px;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:700;
+  margin-top:15px;
+}
+section { padding:65px 8%; scroll-margin-top:75px; }
+.section-label {
+  color:var(--blue);
+  font-size:12px;
+  letter-spacing:2px;
+  font-weight:800;
+}
+h2 { font-size:30px; margin:8px 0 14px; }
+.intro { max-width:780px; color:var(--muted); }
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin-top:-35px;
+  padding:0 8%;
+}
+.stat {
+  background:white;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 8px 25px #0f172a12;
+}
+.stat strong { display:block; font-size:34px; color:var(--blue); }
+.stat span { color:var(--muted); font-size:14px; }
+.cards {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
+  margin-top:28px;
+}
+.card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:22px;
+}
+.card h3 { margin-top:0; }
+.map-tabs { display:flex; gap:10px; flex-wrap:wrap; margin:24px 0; }
+.tab {
+  border:1px solid var(--line);
+  background:white;
+  padding:11px 18px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:700;
+}
+.tab.active { background:var(--navy); color:white; }
+.map-panel { display:none; }
+.map-panel.active { display:block; }
+.map-panel img {
+  width:100%;
+  border-radius:12px;
+  border:1px solid var(--line);
+}
+.map-frame {
+  width:100%;
+  height:650px;
+  border:0;
+  border-radius:12px;
+  background:white;
+}
+details {
+  background:white;
+  padding:20px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  margin:12px 0;
+}
+summary { cursor:pointer; font-weight:700; }
+details p { color:var(--muted); }
+.finding {
+  border-left:4px solid var(--blue);
+  padding:12px 18px;
+  background:white;
+  margin:14px 0;
+}
+footer {
+  background:var(--navy);
+  color:#dbeafe;
+  padding:35px 8%;
+  text-align:center;
+}
+footer p { margin:5px; }
+@media(max-width:700px) {
+  header { align-items:flex-start; flex-direction:column; gap:12px; }
+  nav { gap:12px; }
+  .hero { padding:65px 7%; }
+  section { padding:48px 7%; }
+  .stats { padding:0 7%; grid-template-columns:1fr; }
+  .map-frame { height:520px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">NJ EV EXPLORER</div>
+  <nav>
+    <a href="#overview">Overview</a>
+    <a href="#maps">Maps</a>
+    <a href="#interactive">Explore</a>
+    <a href="#data">Data</a>
+    <a href="#findings">Findings</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <small>RUTGERS UNIVERSITY · COMMAND LINE GIS · FALL 2026</small>
+  <h1>Mapping New Jersey's EV Charging Future</h1>
+  <p>
+    Exploring the geographic distribution of public electric vehicle
+    charging infrastructure, EV ownership, and socioeconomic
+    characteristics across New Jersey.
+  </p>
+  <a class="btn" href="#interactive">Explore the Interactive Map ↓</a>
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <strong>2,169</strong>
+    <span>Public EV charging stations</span>
+  </div>
+  <div class="stat">
+    <strong>7,269</strong>
+    <span>Reported charging ports</span>
+  </div>
+  <div class="stat">
+    <strong>2,181</strong>
+    <span>Census tracts analyzed</span>
+  </div>
+</div>
+
+<section id="overview">
+  <div class="section-label">01 / PROJECT OVERVIEW</div>
+  <h2>Understanding EV infrastructure across New Jersey</h2>
+  <p class="intro">
+    This project investigates how public EV charging infrastructure
+    is distributed across New Jersey and how its geographic patterns
+    relate to population, registered EV ownership, and household income.
+    It combines U.S. Department of Energy charging station records,
+    Sustainable Jersey municipal EV ownership estimates, American
+    Community Survey data, and Census geographic boundaries.
+  </p>
+  <div class="cards">
+    <div class="card">
+      <h3>Infrastructure</h3>
+      <p>Where are public charging stations and ports concentrated?</p>
+    </div>
+    <div class="card">
+      <h3>EV ownership</h3>
+      <p>How does charging infrastructure compare with registered EVs?</p>
+    </div>
+    <div class="card">
+      <h3>Geographic equity</h3>
+      <p>How do charging locations relate to income and population?</p>
+    </div>
+  </div>
+</section>
+
+<section id="maps" style="background:#eaf0f7">
+  <div class="section-label">02 / STATIC MAPS</div>
+  <h2>Explore the spatial analysis</h2>
+  <p class="intro">Select a map to examine the geographic patterns.</p>
+
+  <div class="map-tabs">
+    <button class="tab active" onclick="showMap('map1',this)">Municipal charging ports</button>
+    <button class="tab" onclick="showMap('map2',this)">Income and charging stations</button>
+  </div>
+
+  <div id="map1" class="map-panel active">
+    <h3>EV Charging Infrastructure by Municipality</h3>
+    <p>Municipalities are shaded by total reported charging ports.</p>
+    <img src="Output/Map1_EV_Charging_Distribution.png"
+         alt="New Jersey municipal EV charging port map">
+  </div>
+
+  <div id="map2" class="map-panel">
+    <h3>Median Household Income and EV Charging</h3>
+    <p>Income estimates are classified by reliability, with station locations overlaid.</p>
+    <img src="Output/Map2_EV_Charging_and_Median_Income.png"
+         alt="New Jersey income and EV charging map">
+  </div>
+</section>
+
+<section id="interactive">
+  <div class="section-label">03 / INTERACTIVE EXPLORATION</div>
+  <h2>Explore New Jersey's charging network</h2>
+  <p class="intro">
+    Use the interactive map to explore station locations, income
+    patterns, and geographic layers. Zoom, pan, and click map markers
+    to inspect available station information.
+  </p>
+  <iframe class="map-frame"
+    src="Output/nj_ev_charging_interactive_map.html"
+    title="Interactive New Jersey EV charging map"
+    loading="lazy">
+  </iframe>
+  <p><a href="Output/nj_ev_charging_interactive_map.html" target="_blank">
+    Open the interactive map in a separate window ↗
+  </a></p>
+</section>
+
+<section id="data" style="background:#eaf0f7">
+  <div class="section-label">04 / DATA AND METHODS</div>
+  <h2>Explore the datasets</h2>
+  <p class="intro">
+    Four primary data sources support this geographic analysis.
+    Expand each section to view its source and role in the project.
+  </p>
+
+  <details>
+    <summary>U.S. Department of Energy · AFDC</summary>
+    <p>Source: <a href="https://afdc.energy.gov/data_download">Alternative Fuels Data Center</a></p>
+    <p>CSV data retrieved November 30, 2026. Public New Jersey EV charging stations were selected, and Level 1, Level 2, and DC Fast charging ports were analyzed.</p>
+    <p>Missing port counts were treated as zero, which may underestimate reported infrastructure.</p>
+  </details>
+
+  <details>
+    <summary>Sustainable Jersey · Municipal EV Ownership</summary>
+    <p>Source: <a href="https://www.sustainablejersey.com/resources/data-resource-hub/sustainable-jersey-data-resources/">Sustainable Jersey Data Resource Hub</a></p>
+    <p>Excel workbook containing municipal EV ownership estimates, including total EVs, BEVs, and PHEVs. Municipality and county names were standardized for geographic matching.</p>
+  </details>
+
+  <details>
+    <summary>American Community Survey · 2024 Five-Year Estimates</summary>
+    <p>Source: <a href="https://data.census.gov/">U.S. Census Bureau</a></p>
+    <p>Tables B19013, B01003, and B08201 were used for median household income, total population, and household vehicle availability.</p>
+    <p>Income estimates with CV of 40% or higher and missing estimates were symbolized separately.</p>
+  </details>
+
+  <details>
+    <summary>Census TIGER/Line · 2024 Boundaries</summary>
+    <p>Source: <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">Census TIGER/Line</a></p>
+    <p>Census tract and county subdivision shapefiles supplied the geographic boundaries for spatial joins and map production.</p>
+  </details>
+</section>
+
+<section>
+  <div class="section-label">05 / METHODOLOGY</div>
+  <h2>How the analysis was conducted</h2>
+  <div class="cards">
+    <div class="card"><h3>01. Prepare</h3><p>Cleaned station, EV ownership, and ACS datasets.</p></div>
+    <div class="card"><h3>02. Integrate</h3><p>Joined station locations to municipal boundaries and Census estimates to geographic identifiers.</p></div>
+    <div class="card"><h3>03. Analyze</h3><p>Calculated ports per 10,000 residents and charging ports per 1,000 registered EVs.</p></div>
+    <div class="card"><h3>04. Visualize</h3><p>Produced static choropleth maps and an interactive Folium map.</p></div>
+  </div>
+</section>
+
+<section id="findings" style="background:#eaf0f7">
+  <div class="section-label">06 / FINDINGS AND LIMITATIONS</div>
+  <h2>Interpreting the results</h2>
+  <div class="finding">
+    <strong>Infrastructure distribution</strong>
+    <p>Municipal charging-port totals provide a view of where reported infrastructure is concentrated.</p>
+  </div>
+  <div class="finding">
+    <strong>Population and EV ownership</strong>
+    <p>Per-capita and per-EV measures provide different perspectives on charging infrastructure distribution.</p>
+  </div>
+  <div class="finding">
+    <strong>Socioeconomic context</strong>
+    <p>Income and household vehicle availability offer context for understanding geographic differences.</p>
+  </div>
+  <p class="intro">
+    Geographic assignment does not establish actual service access.
+    Residents may use charging stations outside their municipality
+    or Census tract. ACS estimates contain sampling uncertainty,
+    and missing charging-port counts may underestimate infrastructure.
+    Small municipal populations or EV totals can also produce
+    unusually high ratios.
+  </p>
+</section>
+
+<footer>
+  <h3>NJ EV EXPLORER</h3>
+  <p>Joseph Owadee · Rutgers University</p>
+  <p>Command Line GIS · Fall 2026</p>
+  <p>Data: U.S. Department of Energy · Sustainable Jersey · U.S. Census Bureau</p>
+  <p>GIS research and visualization project</p>
+</footer>
+
+<script>
+function showMap(id,button) {
+  document.querySelectorAll('.map-panel').forEach(
+    panel => panel.classList.remove('active')
+  );
+  document.querySelectorAll('.tab').forEach(
+    tab => tab.classList.remove('active')
+  );
+  document.getElementById(id).classList.add('active');
+  button.classList.add('active');
+}
+</script>
+
+</body>
+</html>
