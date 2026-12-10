@@ -227,30 +227,50 @@ footer p { margin:5px; }
   </div>
 </section>
 
+
 <section id="maps" style="background:#eaf0f7">
-  <div class="section-label">02 / STATIC MAPS</div>
-  <h2>Explore the spatial analysis</h2>
-  <p class="intro">Select a map to examine the geographic patterns.</p>
+  <div class="section-label">02 / STATIC MAP ANALYSIS</div>
+  <h2>Explore the geographic distribution</h2>
+  <p class="intro">
+    The following maps examine EV charging infrastructure across
+    New Jersey from two perspectives: municipal charging-port
+    distribution and the relationship between Census tract income
+    and public charging station locations.
+  </p>
 
-  <div class="map-tabs">
-    <button class="tab active" onclick="showMap('map1',this)">Municipal charging ports</button>
-    <button class="tab" onclick="showMap('map2',this)">Income and charging stations</button>
+  <div class="card" style="margin-top:28px">
+    <h3>Map 1: EV Charging Infrastructure by Municipality</h3>
+    <p>
+      Municipalities are shaded according to their total reported
+      charging-port counts. County boundaries and labels provide
+      geographic context.
+    </p>
+    <img
+      src="Output/Map1_EV_Charging_Distribution.png"
+      alt="New Jersey EV charging ports by municipality"
+      style="width:100%;height:auto;border-radius:10px;"
+    >
+    <p><small>Source: U.S. Department of Energy, AFDC.</small></p>
   </div>
 
-  <div id="map1" class="map-panel active">
-    <h3>EV Charging Infrastructure by Municipality</h3>
-    <p>Municipalities are shaded by total reported charging ports.</p>
-    <img src="Output/Map1_EV_Charging_Distribution.png"
-         alt="New Jersey municipal EV charging port map">
-  </div>
-
-  <div id="map2" class="map-panel">
-    <h3>Median Household Income and EV Charging</h3>
-    <p>Income estimates are classified by reliability, with station locations overlaid.</p>
-    <img src="Output/Map2_EV_Charging_and_Median_Income.png"
-         alt="New Jersey income and EV charging map">
+  <div class="card" style="margin-top:28px">
+    <h3>Map 2: Median Household Income and EV Charging Stations</h3>
+    <p>
+      This map compares Census tract median household income
+      estimates with public EV charging station locations.
+      Reliable estimates, high-CV estimates, and missing data
+      are represented separately.
+    </p>
+    <img
+      src="Output/Map2_EV_Charging_and_Median_Income.png"
+      alt="New Jersey median household income and EV charging stations"
+      style="width:100%;height:auto;border-radius:10px;"
+    >
+    <p><small>Sources: U.S. Census Bureau ACS 2024 Five-Year Estimates and AFDC.</small></p>
   </div>
 </section>
+
+  
 
 
 <section id="interactive">
