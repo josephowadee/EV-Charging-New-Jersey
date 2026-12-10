@@ -252,23 +252,62 @@ footer p { margin:5px; }
   </div>
 </section>
 
+
 <section id="interactive">
   <div class="section-label">03 / INTERACTIVE EXPLORATION</div>
-  <h2>Explore New Jersey's charging network</h2>
+  <h2>Explore New Jersey's EV charging network</h2>
+
   <p class="intro">
-    Use the interactive map to explore station locations, income
-    patterns, and geographic layers. Zoom, pan, and click map markers
-    to inspect available station information.
+    Explore public EV charging locations across New Jersey using
+    this interactive geographic map. The map combines charging
+    station locations with Census tract median household income
+    estimates to provide socioeconomic context.
   </p>
-  <iframe class="map-frame"
-    src="Output/nj_ev_charging_interactive_map.html"
-    title="Interactive New Jersey EV charging map"
-    loading="lazy">
-  </iframe>
-  <p><a href="Output/nj_ev_charging_interactive_map.html" target="_blank">
-    Open the interactive map in a separate window ↗
-  </a></p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>01. Explore locations</h3>
+      <p>
+        Zoom and pan across New Jersey to explore the geographic
+        distribution of public EV charging stations.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>02. Inspect stations</h3>
+      <p>
+        Click individual station markers to inspect available
+        charging location information, including station details
+        and reported charging-port information where available.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>03. Compare geographic layers</h3>
+      <p>
+        Use the layer controls to turn the median household income
+        layer and public charging station layer on or off.
+        Compare station locations with Census tract income patterns.
+      </p>
+    </div>
+  </div>
+
+  <div style="margin-top:25px">
+    <iframe class="map-frame"
+      src="Output/nj_ev_charging_interactive_map.html"
+      title="Interactive New Jersey EV charging map"
+      loading="lazy">
+    </iframe>
+  </div>
+
+  <p>
+    <a href="Output/nj_ev_charging_interactive_map.html"
+       target="_blank">
+      Open the interactive map in a separate window ↗
+    </a>
+  </p>
 </section>
+
 
 <section id="data" style="background:#eaf0f7">
   <div class="section-label">04 / DATA AND METHODS</div>
@@ -316,30 +355,83 @@ footer p { margin:5px; }
   </div>
 </section>
 
+
 <section id="findings" style="background:#eaf0f7">
-  <div class="section-label">06 / FINDINGS AND LIMITATIONS</div>
-  <h2>Interpreting the results</h2>
-  <div class="finding">
-    <strong>Infrastructure distribution</strong>
-    <p>Municipal charging-port totals provide a view of where reported infrastructure is concentrated.</p>
-  </div>
-  <div class="finding">
-    <strong>Population and EV ownership</strong>
-    <p>Per-capita and per-EV measures provide different perspectives on charging infrastructure distribution.</p>
-  </div>
-  <div class="finding">
-    <strong>Socioeconomic context</strong>
-    <p>Income and household vehicle availability offer context for understanding geographic differences.</p>
-  </div>
+  <div class="section-label">06 / RESEARCH FINDINGS</div>
+  <h2>What does the data reveal?</h2>
   <p class="intro">
-    Geographic assignment does not establish actual service access.
-    Residents may use charging stations outside their municipality
-    or Census tract. ACS estimates contain sampling uncertainty,
-    and missing charging-port counts may underestimate infrastructure.
-    Small municipal populations or EV totals can also produce
-    unusually high ratios.
+    The municipal analysis reveals differences in the geographic
+    distribution of EV charging stations and reported charging ports
+    across New Jersey. Comparing station counts with charging-port
+    totals provides a more detailed view of infrastructure distribution.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Jersey City</h3>
+      <strong style="font-size:28px;color:#1769aa">218 ports</strong>
+      <p>59 public charging stations.</p>
+      <p>Jersey City has one of the highest reported municipal charging-port totals in the analysis.</p>
+    </div>
+
+    <div class="card">
+      <h3>Newark</h3>
+      <strong style="font-size:28px;color:#1769aa">158 ports</strong>
+      <p>59 public charging stations.</p>
+      <p>Newark has the same reported station count as Jersey City, but fewer total charging ports.</p>
+    </div>
+
+    <div class="card">
+      <h3>Lakewood</h3>
+      <strong style="font-size:28px;color:#1769aa">196 ports</strong>
+      <p>23 public charging stations.</p>
+      <p>Lakewood has fewer stations than Newark and Jersey City, but a higher total number of reported ports.</p>
+    </div>
+  </div>
+
+  <div class="finding">
+    <strong>Station counts and port counts tell different stories</strong>
+    <p>
+      Newark and Jersey City each have 59 stations, while their
+      reported charging-port totals differ. Lakewood has 23 stations
+      and 196 reported ports. This demonstrates why station counts
+      alone do not fully describe charging capacity.
+    </p>
+  </div>
+
+  <div class="finding">
+    <strong>Charging infrastructure should be considered alongside population</strong>
+    <p>
+      Ports per 10,000 residents provide additional context when
+      comparing municipalities of different sizes. Ports per 1,000
+      registered EVs provide another perspective on infrastructure
+      relative to estimated local EV ownership.
+    </p>
+  </div>
+
+  <div class="finding">
+    <strong>Geographic distribution and access are different measures</strong>
+    <p>
+      A municipality with many charging ports may still have residents
+      who face barriers to accessing them. Residents without private
+      vehicles, residents in areas with limited transportation options,
+      and people living far from charging locations may experience
+      different levels of practical access.
+    </p>
+  </div>
+
+  <h3>Limitations</h3>
+  <p class="intro">
+    Missing AFDC charging-port counts may underestimate infrastructure.
+    ACS estimates contain sampling uncertainty. Municipal and Census
+    tract assignments identify geographic locations, not the actual
+    population served by each station. Residents may use charging
+    stations outside their municipality or Census tract. Small
+    municipalities may also produce unusually high ratios when
+    population or EV registration totals are low.
   </p>
 </section>
+
 
 <footer>
   <h3>NJ EV EXPLORER</h3>
